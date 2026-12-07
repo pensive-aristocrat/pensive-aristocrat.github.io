@@ -1,405 +1,533 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nafis Sadik Nihal</title>
-    <style>
-    .education-item {
-    margin-bottom: 2rem;
-}
-.lib-link {
-  color: white;
-  text-decoration: underline;
-}
-.dolphin-link {
-  color: white;
-  text-decoration: underline;
-}
-
-.education-item h3 {
-    font-size: 1.1rem;
-    font-weight: 400;
-    margin-bottom: 0.5rem;
-    color: #ffffff;
-}
-
-.education-item p {
-    font-size: 0.95rem;
-    color: #d0ceca;
-    margin-bottom: 0.3rem;
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nafis Sadik Nihal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+:root {
+    --night: #05070f;
+    --navy: #0b1026;
+    --ivory: #f3eee3;
+    --paper-ink: #151a30;
+    --paper-soft: #464a5e;
+    --text: #ece7db;
+    --soft: #b9b7c3;
+    --gold: #c9ad73;
+    --gold-deep: #765a1f;
+    --blue: #a9bbea;
+    --line: rgba(236, 231, 219, 0.16);
+    --line-dark: rgba(21, 26, 48, 0.16);
+    --serif: 'Newsreader', Georgia, serif;
+    --sans: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --pad: clamp(1.25rem, 5vw, 4rem);
+    --space: clamp(5rem, 11vw, 9rem);
 }
 
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+body { font-family: var(--sans); font-size: 1.0625rem; line-height: 1.75; color: var(--text); background: var(--night); -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-underline-offset: 0.22em; text-decoration-thickness: 1px; }
+a:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+.container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 var(--pad); position: relative; }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 1rem; top: 1rem; z-index: 30; background: var(--ivory); color: var(--paper-ink); padding: .5rem 1rem; }
 
+h1, h2, h3 { font-family: var(--serif); font-weight: 300; line-height: 1.15; text-wrap: balance; }
+h2 { font-size: clamp(2.4rem, 5vw, 3.8rem); letter-spacing: -0.015em; }
 
-    .about-flex {
-    display: flex;
-    align-items: flex-start;
-    gap: 2rem;
-    flex-wrap: wrap; /* allows it to be responsive on smaller screens */
+/* Navigation */
+nav { position: fixed; inset: 0 0 auto 0; z-index: 20; border-bottom: 1px solid transparent; transition: background .35s, border-color .35s; }
+nav.scrolled { background: rgba(5, 7, 15, 0.88); border-color: var(--line); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+nav .container { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4.25rem; }
+.brand { font-family: var(--serif); font-size: 1.25rem; text-decoration: none; white-space: nowrap; }
+.nav-links { display: flex; align-items: center; gap: clamp(1rem, 2.6vw, 2.25rem); }
+.nav-links a { font-size: .9rem; text-decoration: none; color: var(--soft); padding: .35rem 0; border-bottom: 1px solid transparent; transition: color .25s, border-color .25s; white-space: nowrap; }
+.nav-links a:hover, .nav-links a.active { color: #fff; border-color: var(--gold); }
+
+/* Hero */
+header { position: relative; min-height: 100vh; min-height: 100svh; display: flex; align-items: center; overflow: hidden; isolation: isolate;
+    background: radial-gradient(60% 70% at 72% 45%, #1c1c4a 0%, transparent 70%), radial-gradient(50% 60% at 10% 90%, #1b1236 0%, transparent 70%), var(--night); }
+#sky { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; touch-action: pan-y; }
+header .container { display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: 2rem; padding-top: 6rem; padding-bottom: 6rem; }
+h1 { font-size: clamp(3.4rem, 8.4vw, 7.25rem); letter-spacing: -0.03em; line-height: .98; color: #fff; margin-bottom: 2rem; }
+h1 em { display: block; font-style: italic; color: var(--ivory); }
+.role { font-family: var(--serif); font-size: clamp(1.2rem, 2vw, 1.5rem); line-height: 1.5; max-width: 32ch; margin-bottom: .9rem; }
+.focus { color: var(--soft); max-width: 44ch; font-size: 1rem; }
+.actions { display: flex; flex-wrap: wrap; gap: .85rem; margin-top: 2.5rem; }
+.button { display: inline-block; text-decoration: none; font-size: .92rem; font-weight: 500; padding: .8rem 1.6rem; border: 1px solid rgba(236,231,219,.45); border-radius: 100px; transition: background .25s, color .25s, border-color .25s, transform .25s; }
+.button:hover { transform: translateY(-2px); border-color: var(--ivory); }
+.button.primary { background: var(--ivory); color: var(--paper-ink); border-color: var(--ivory); }
+.button.primary:hover { background: #fff; }
+#lens-anchor { aspect-ratio: 1; width: 100%; max-width: 460px; justify-self: center; pointer-events: none; }
+.caption { position: absolute; right: var(--pad); bottom: 1.5rem; max-width: 30rem; text-align: right; font-size: .78rem; line-height: 1.5; color: var(--soft); text-shadow: 0 1px 6px #000; }
+
+/* Sections */
+section { position: relative; padding: var(--space) 0; }
+.light { background: var(--ivory); color: var(--paper-ink); }
+.light a:focus-visible { outline-color: var(--gold-deep); }
+
+.about-grid { display: grid; grid-template-columns: 7fr 4fr; gap: clamp(2.5rem, 8vw, 7rem); align-items: start; }
+.about-text h2 { margin-bottom: 2.5rem; }
+.about-text p { max-width: 36ch; font-family: var(--serif); font-size: clamp(1.35rem, 2.3vw, 1.75rem); line-height: 1.5; margin-bottom: 1.5rem; }
+.about-text p + p { font-family: var(--sans); font-size: 1.05rem; line-height: 1.8; max-width: 56ch; color: var(--paper-soft); }
+.about-text a { color: var(--paper-ink); font-weight: 500; text-decoration-color: var(--gold-deep); }
+.about-image { position: relative; width: 100%; max-width: 360px; justify-self: end; }
+.about-image::before { content: ''; position: absolute; inset: -1rem 1rem 1rem -1rem; border: 1px solid var(--gold); border-radius: 200px 200px 4px 4px; }
+.about-image img { position: relative; display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 200px 200px 4px 4px; background: var(--navy); color: var(--text); }
+
+/* Education: timeline */
+#education { background: var(--navy); }
+.split { display: grid; grid-template-columns: 4fr 7fr; gap: clamp(2rem, 6vw, 5rem); align-items: start; }
+.timeline { border-left: 1px solid var(--line); }
+.education-item, .outreach-item { position: relative; padding-left: 2.25rem; }
+.education-item::before, .outreach-item::before { content: ''; position: absolute; left: -5px; top: .65rem; width: 9px; height: 9px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 5px rgba(201,173,115,.16); }
+.education-item h3 { font-size: clamp(1.5rem, 2.8vw, 2rem); margin-bottom: 1rem; }
+.education-item p { color: var(--soft); }
+.education-item strong { color: var(--text); font-weight: 500; }
+
+/* Publications */
+#publications { background: radial-gradient(70% 60% at 100% 0%, #1d1a45 0%, transparent 70%), var(--night); overflow: hidden; }
+#publications h2 { margin-bottom: 3.5rem; }
+.publication { display: grid; grid-template-columns: 7fr 4fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; padding: clamp(2.5rem, 5vw, 4rem) 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.publication h3 { font-size: clamp(2rem, 4.4vw, 3.4rem); letter-spacing: -0.015em; margin-bottom: 1.5rem; color: #fff; }
+.publication p { color: var(--soft); font-size: .98rem; margin-bottom: .75rem; max-width: 60ch; }
+.publication p b { color: #fff; font-weight: 600; }
+.publication .actions { margin-top: 2rem; }
+.figure svg { display: block; width: 100%; height: auto; }
+.figure figcaption { font-size: .8rem; color: var(--soft); text-align: center; margin-top: 1rem; }
+
+.metrics { margin: -2rem 0 2.5rem; color: var(--soft); font-size: .95rem; }
+.cites a { color: var(--gold); }
+.pub-row { padding: 2rem 0; border-bottom: 1px solid var(--line); }
+.pub-row h3 { font-size: 1.6rem; margin-bottom: .6rem; }
+.pub-row p { color: var(--soft); font-size: .95rem; max-width: 75ch; }
+
+/* Outreach */
+.outreach-item { padding-bottom: 3.5rem; border-left: 1px solid var(--line-dark); }
+.outreach-item:last-child { padding-bottom: 0; }
+.outreach-item::before { background: var(--gold-deep); box-shadow: 0 0 0 5px var(--ivory); }
+.outreach-item h3 { font-size: clamp(1.35rem, 2.4vw, 1.7rem); margin-bottom: .75rem; }
+.outreach-item p { color: var(--paper-soft); max-width: 60ch; }
+.outreach-item strong { display: inline-block; margin-bottom: .35rem; font-size: .9rem; font-weight: 600; color: var(--gold-deep); }
+
+/* Contact */
+#contact { background: var(--night); overflow: hidden; }
+.orbits { position: absolute; width: 900px; height: 900px; right: -420px; top: -300px; opacity: .5; pointer-events: none; }
+#contact h2 { margin-bottom: 3.5rem; }
+.contact-grid { display: grid; grid-template-columns: 4fr 4fr 3fr; gap: 3rem; }
+.contact-item { border-top: 1px solid var(--line); padding-top: 1.5rem; min-width: 0; }
+.contact-item h3 { font-size: 1.4rem; color: var(--gold); margin-bottom: 1rem; }
+.contact-item p { color: var(--soft); margin-bottom: .4rem; overflow-wrap: anywhere; }
+.contact-item p.address { overflow-wrap: normal; line-height: 2; }
+.contact-item a { color: var(--blue); text-decoration-color: transparent; transition: color .25s, text-decoration-color .25s; }
+.contact-item a:hover { color: #fff; text-decoration-color: currentColor; }
+
+footer { border-top: 1px solid var(--line); padding: 2.5rem 0; font-size: .85rem; color: #8f8d9b; }
+
+.js .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s ease; }
+.js .reveal.in { opacity: 1; transform: none; }
+
+@media (max-width: 900px) {
+    header .container { grid-template-columns: 1fr; gap: 0; padding-top: 6.5rem; padding-bottom: 6rem; }
+    #lens-anchor { grid-row: 1; max-width: 230px; }
+    .caption { left: var(--pad); text-align: center; margin: 0 auto; bottom: 1rem; }
+    .about-grid, .split, .publication, .contact-grid { grid-template-columns: 1fr; }
+    .split h2 { margin-bottom: 1rem; }
+    .about-image { justify-self: center; max-width: 300px; }
+    .figure { max-width: 420px; width: 100%; justify-self: center; }
 }
 
-.about-image img {
-    max-width: 250px;
-    width: 100%;
-    border-radius: 8px; /* optional rounded corners */
-    object-fit: cover;
+@media (max-width: 640px) {
+    html { scroll-padding-top: 6rem; }
+    nav { background: rgba(5, 7, 15, 0.9); border-color: var(--line); }
+    nav .container { flex-direction: column; gap: 0; padding-top: .6rem; padding-bottom: .4rem; }
+    .nav-links { width: 100%; justify-content: space-between; gap: .5rem; flex-wrap: wrap; }
+    .nav-links a { font-size: .8rem; }
 }
 
-.about-text {
-    flex: 1;
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .js .reveal { opacity: 1; transform: none; transition: none; }
+    .button:hover { transform: none; }
 }
-
-@media (max-width: 768px) {
-    .about-flex {
-        flex-direction: column;
-        align-items: center;
-    }
-
-    .about-text {
-        text-align: center;
-    }
-
-    .about-image img {
-        max-width: 200px;
-    }
-}
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Georgia', serif;
-            line-height: 1.8;
-            color: #e8e6e3;
-            background: #0a0e27;
-            position: relative;
-        }
-
-        body::before {
-            content: '';
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: 
-                radial-gradient(2px 2px at 20% 30%, white, transparent),
-                radial-gradient(2px 2px at 60% 70%, white, transparent),
-                radial-gradient(1px 1px at 50% 50%, white, transparent),
-                radial-gradient(1px 1px at 80% 10%, white, transparent),
-                radial-gradient(2px 2px at 90% 60%, white, transparent),
-                radial-gradient(1px 1px at 33% 80%, white, transparent),
-                radial-gradient(1px 1px at 15% 75%, white, transparent);
-            background-size: 200% 200%;
-            opacity: 0.4;
-            pointer-events: none;
-            z-index: 0;
-        }
-
-        .container {
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 0 2rem;
-            position: relative;
-            z-index: 1;
-        }
-
-        header {
-            padding: 6rem 0 4rem;
-            text-align: center;
-            border-bottom: 1px solid rgba(232, 230, 227, 0.15);
-        }
-
-        h1 {
-            font-size: 2.5rem;
-            font-weight: 300;
-            letter-spacing: 0.05em;
-            margin-bottom: 0.5rem;
-            color: #ffffff;
-        }
-
-        .subtitle {
-            font-size: 1.1rem;
-            color: #b0aead;
-            font-weight: 300;
-        }
-
-        nav {
-            padding: 2rem 0;
-            text-align: center;
-            border-bottom: 1px solid rgba(232, 230, 227, 0.15);
-        }
-
-        nav a {
-            color: #b0aead;
-            text-decoration: none;
-            margin: 0 1.5rem;
-            font-size: 0.95rem;
-            letter-spacing: 0.05em;
-            transition: color 0.3s;
-        }
-
-        nav a:hover {
-            color: #ffffff;
-        }
-
-        section {
-            padding: 4rem 0;
-            border-bottom: 1px solid rgba(232, 230, 227, 0.15);
-        }
-
-        section:last-of-type {
-            border-bottom: none;
-        }
-
-        h2 {
-            font-size: 1.5rem;
-            font-weight: 300;
-            margin-bottom: 2rem;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            color: #ffffff;
-        }
-
-        p {
-            margin-bottom: 1.5rem;
-            color: #d0ceca;
-        }
-
-        .research-item {
-            margin-bottom: 2.5rem;
-        }
-
-        .research-item h3 {
-            font-size: 1.1rem;
-            font-weight: 400;
-            margin-bottom: 0.5rem;
-            color: #ffffff;
-        }
-
-        .publication {
-            margin-bottom: 2rem;
-            padding-bottom: 2rem;
-            border-bottom: 1px solid rgba(232, 230, 227, 0.1);
-        }
-
-        .publication:last-child {
-            border-bottom: none;
-        }
-
-        .publication h3 {
-            font-size: 1rem;
-            font-weight: 400;
-            margin-bottom: 0.5rem;
-            color: #ffffff;
-        }
-
-        .publication p {
-            font-size: 0.9rem;
-            color: #b0aead;
-            margin-bottom: 0.3rem;
-        }
-
-        .publication a {
-            color: #8896ab;
-            text-decoration: none;
-            font-size: 0.85rem;
-            margin-right: 1rem;
-        }
-
-        .publication a:hover {
-            color: #ffffff;
-        }
-
-        .contact-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 2rem;
-        }
-
-        .contact-item h3 {
-            font-size: 0.9rem;
-            font-weight: 400;
-            margin-bottom: 0.5rem;
-            color: #b0aead;
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-        }
-
-        .contact-item p {
-            font-size: 0.95rem;
-            margin-bottom: 0.3rem;
-        }
-
-        .contact-item a {
-            color: #8896ab;
-            text-decoration: none;
-        }
-
-        .contact-item a:hover {
-            color: #ffffff;
-        }
-
-        footer {
-            text-align: center;
-            padding: 3rem 0;
-            font-size: 0.85rem;
-            color: #6a6866;
-        }
-
-        @media (max-width: 768px) {
-            h1 {
-                font-size: 2rem;
-            }
-
-            nav a {
-                display: block;
-                margin: 0.5rem 0;
-            }
-
-            .container {
-                padding: 0 1.5rem;
-            }
-        }
-    </style>
+</style>
 </head>
 <body>
-    <header>
-        <div class="container">
-            <h1>Nafis Sadik Nihal</h1>
-        </div>
-    </header>
+<a class="skip" href="#about">Skip to content</a>
 
-    <nav>
-        <div class="container">
+<nav>
+    <div class="container">
+        <a class="brand" href="#top">Nafis Sadik Nihal</a>
+        <div class="nav-links">
             <a href="#about">About</a>
             <a href="#education">Education</a>
             <a href="#publications">Publications</a>
             <a href="#Outreach">Outreach</a>
             <a href="#contact">Contact</a>
             <a href="Nafis_Sadik_Nihal_CV_Fall_2026.pdf">CV</a>
-
-        </div>
-    </nav>
-
-
-
-    <section id="about">
-    <div class="container about-flex">
-        <div class="about-text">
-            <h2>About</h2>
-            <p>I am a Postbac Research Assistant at the Center for Astronomy, Space Science and Astrophysics, Independent University, Bangladesh. My work focuses on the modeling of strong gravitational lensing systems and the development of computational tools for the astronomical community.</p>
-            <p>I am one of the co-developers of <a href="https://github.com/ajshajib/dolphin"
-   target="_blank"
-   style="color: white; text-decoration: underline;">
-  dolphin
-</a>, an AI-powered automated pipeline for lens modeling, using <a href="https://github.com/lenstronomy/lenstronomy" target="_blank" class="lib-link">
-  <em>lenstronomy</em>
-</a> as the modeling engine.</p>
-           
-        </div>
-        <div class="about-image">
-            <img src="NafisSadikNihal.jpeg" alt="Nafis Sadik Nihal">
         </div>
     </div>
-</section>
+</nav>
 
-
-<section id="education">
+<header id="top">
+    <canvas id="sky" aria-hidden="true"></canvas>
     <div class="container">
-        <h2>Education</h2>
-        <div class="education-item">
-            <h3>Bachelor of Science — Electrical and Electronic Engineering</h3>
-            <p><strong>Institution:</strong> Islamic University of Technology, Gazipur, Bangladesh</p>
-            <p><strong>Year:</strong> 2022</p>
-        </div>
-    </div>
-</section>
-
-
-
-
-
-
-    <section id="publications">
-        <div class="container">
-            <h2>Publications</h2>
-            
-<div class="publication">
-    <h3>DOLPHIN: An Artificially Intelligent Lens Modeler</h3>
-    <p>Authors: Anowar J. Shajib, <b>Nafis Sadik Nihal</b>, Chin Yi Tan, Vedant Sahu, Simon Birrer, Tommaso Treu, and Joshua Frieman</p>
-    <p>The Astrophysical Journal, Volume 992, Number 1, Published 2025 October 3</p>
-    <a href="https://iopscience.iop.org/article/10.3847/1538-4357/adf95c" target="_blank">Read Paper (IOP)</a>
-    <a href="https://doi.org/10.3847/1538-4357/adf95c" target="_blank">DOI</a>
-</div>
-
-
-
-    </section>
-
- <section id="Outreach">
-    <div class="container">
-        <h2>Outreach</h2>
-
-        <div class="outreach-item">
-            <h3>Presenter — Journal Talk</h3>
-            <p><strong>July 2025</strong><br>
-            <em>DOLPHIN:</em> A fully automated forward modeling pipeline powered by artificial intelligence for galaxy-scale strong lenses.</p>
-        </div>
-
-        <div class="outreach-item">
-            <h3>Team Draco — International Astronomical Search Collaboration</h3>
-            <p><strong>May 2024</strong><br>
-            Contributor to the NASA-supported Pan-STARRS Project.</p>
-        </div>
-
-        <div class="outreach-item">
-            <h3>Speaker — Coding & Typesetting Workshop</h3>
-            <p><strong>October 2023</strong><br>
-            Delivered a talk on <em>“Basics of Performing Calculus and Modeling Problems in MATLAB”</em> and an introduction to MATLAB and LaTeX.<br>
-            Event organized by the Symmetry: Club of Physical Sciences, Independent University, Bangladesh.</p>
-        </div>
-
-    </div>
-</section>
- 
-
-    <section id="contact">
-        <div class="container">
-            <h2>Contact</h2>
-            <div class="contact-grid">
-                <div class="contact-item">
-                    <h3>Email</h3>
-                    <p><a href="mailto:nafissadik7@iut-dhaka.edu">nafissadik7@iut-dhaka.edu</a></p>
-                    <p><a href="mailto:nafissadiknihal@gmail.com">nafissadiknihal@gmail.com</a></p>
-
-                </div>
-<div class="contact-item">
-    <h3>Address</h3>
-    <p>
-        Green Road · Dhaka · Bangladesh · Asia · Earth · Solar System · Milky Way · Local Group · Laniakea Supercluster · Observable Universe
-    </p>
-</div>
-
-                <div class="contact-item">
-                    <h3>Links</h3>
-                    <p><a href="https://arxiv.org/search/astro-ph?searchtype=author&query=Nihal,+N+S">arXiv</a></p>
-                    <p><a href="https://github.com/pensive-aristocrat">GitHub</a></p>
-                    <p><a href="https://scholar.google.com/citations?user=fYpVDpgAAAAJ&hl=en">Google Scholar</a></p>
-                    <p><a href="https://ui.adsabs.harvard.edu/search/q=author%3A%22Nihal%2C%20Nafis%20Sadik%22&sort=date%20desc%2C%20bibcode%20desc&p_=0">NASA ADS</a></p>
-                </div>
+        <div>
+            <h1>Nafis Sadik <em>Nihal</em></h1>
+            <p class="role">I model strong gravitational lensing systems and develop computational tools for the astronomical community.</p>
+            <p class="focus">Co-developer of dolphin, an AI-powered automated pipeline for lens modeling.</p>
+            <div class="actions">
+                <a class="button primary" href="#publications">View publications</a>
+                <a class="button" href="Nafis_Sadik_Nihal_CV_Fall_2026.pdf">Download CV</a>
             </div>
         </div>
-    </section>
+        <div id="lens-anchor"></div>
+    </div>
+    <p class="caption" id="caption" hidden>Illustrative simulation of a strong lens (singular isothermal ellipsoid with external shear). Move your pointer or tap to shift the background source.</p>
+</header>
 
-    <footer>
-        <div class="container">
-            <p>© 2025 Nafis Sadik Nihal</p>
+<main>
+<section id="about" class="light">
+    <div class="container about-grid">
+        <div class="about-text reveal">
+            <h2>About</h2>
+            <p>My work focuses on the modeling of strong gravitational lensing systems and the development of computational tools for the astronomical community.</p>
+            <p>I am one of the co-developers of <a href="https://github.com/ajshajib/dolphin" target="_blank" rel="noopener">dolphin</a>, an AI-powered automated pipeline for lens modeling, using <a href="https://github.com/lenstronomy/lenstronomy" target="_blank" rel="noopener"><em>lenstronomy</em></a> as the modeling engine.</p>
         </div>
-    </footer>
+        <div class="about-image reveal">
+            <img src="NafisSadikNihal.jpeg" alt="Nafis Sadik Nihal" loading="lazy">
+        </div>
+    </div>
+</section>
+
+<section id="education">
+    <div class="container split">
+        <h2 class="reveal">Education</h2>
+        <div class="timeline reveal">
+            <div class="education-item">
+                <h3>Bachelor of Science — Electrical and Electronic Engineering</h3>
+                <p><strong>Institution:</strong> Islamic University of Technology, Gazipur, Bangladesh</p>
+                <p><strong>Year:</strong> 2022</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="publications">
+    <div class="container">
+        <h2 class="reveal">Publications</h2>
+        <p class="metrics" id="metrics" hidden></p>
+        <article class="publication reveal">
+            <div>
+                <h3>DOLPHIN: An Artificially Intelligent Lens Modeler</h3>
+                <p>Authors: Anowar J. Shajib, <b>Nafis Sadik Nihal</b>, Chin Yi Tan, Vedant Sahu, Simon Birrer, Tommaso Treu, and Joshua Frieman</p>
+                <p>The Astrophysical Journal, Volume 992, Number 1, Published 2025 October 3</p>
+                <p class="cites" id="featured-cites" hidden></p>
+                <div class="actions">
+                    <a class="button primary" href="https://iopscience.iop.org/article/10.3847/1538-4357/adf95c" target="_blank" rel="noopener">Read Paper (IOP)</a>
+                    <a class="button" href="https://doi.org/10.3847/1538-4357/adf95c" target="_blank" rel="noopener">DOI</a>
+                    <a class="button" href="https://github.com/ajshajib/dolphin" target="_blank" rel="noopener">Code on GitHub</a>
+                </div>
+            </div>
+            <figure class="figure">
+                <svg viewBox="0 0 360 300" role="img" aria-label="Schematic of gravitational lensing: light from a distant source bends around a foreground galaxy on its way to the observer, producing two apparent images.">
+                    <g fill="none" stroke-width="1.4">
+                        <path d="M180 40 Q 137.6 150 180 262" stroke="#a9bbea"/>
+                        <path d="M180 40 Q 222.4 150 180 262" stroke="#a9bbea"/>
+                        <path d="M180 262 L 96 40 M180 262 L 264 40" stroke="#c9ad73" stroke-dasharray="3 5"/>
+                        <path d="M30 40 H330 M30 150 H330" stroke="rgba(236,231,219,.18)"/>
+                    </g>
+                    <ellipse cx="180" cy="150" rx="30" ry="13" fill="#c9ad73" opacity=".25"/>
+                    <ellipse cx="180" cy="150" rx="14" ry="6" fill="#f3d9a4"/>
+                    <circle cx="180" cy="40" r="7" fill="#cdd9ff"/>
+                    <g fill="none" stroke="#c9ad73"><circle cx="96" cy="40" r="6"/><circle cx="264" cy="40" r="6"/></g>
+                    <circle cx="180" cy="262" r="5" fill="#f3eee3"/>
+                    <g fill="#b9b7c3" font-family="'Instrument Sans', sans-serif" font-size="12" text-anchor="middle">
+                        <text x="180" y="22">Source</text>
+                        <text x="96" y="22">Image</text>
+                        <text x="264" y="22">Image</text>
+                        <text x="304" y="142">Lens</text>
+                        <text x="180" y="288">Observer</text>
+                    </g>
+                </svg>
+                <figcaption>Strong lensing geometry (schematic, not to scale)</figcaption>
+            </figure>
+        </article>
+        <div id="more-publications"></div>
+    </div>
+</section>
+
+<section id="Outreach" class="light">
+    <div class="container split">
+        <h2 class="reveal">Outreach</h2>
+        <div>
+            <div class="outreach-item reveal">
+                <h3>Presenter — Journal Talk</h3>
+                <p><strong>July 2025</strong><br>
+                <em>DOLPHIN:</em> A fully automated forward modeling pipeline powered by artificial intelligence for galaxy-scale strong lenses.</p>
+            </div>
+            <div class="outreach-item reveal">
+                <h3>Team Draco — International Astronomical Search Collaboration</h3>
+                <p><strong>May 2024</strong><br>
+                Contributor to the NASA-supported Pan-STARRS Project.</p>
+            </div>
+            <div class="outreach-item reveal">
+                <h3>Speaker — Coding &amp; Typesetting Workshop</h3>
+                <p><strong>October 2023</strong><br>
+                Delivered a talk on <em>“Basics of Performing Calculus and Modeling Problems in MATLAB”</em> and an introduction to MATLAB and LaTeX.<br>
+                Event organized by the Symmetry: Club of Physical Sciences, Independent University, Bangladesh.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="contact">
+    <svg class="orbits" viewBox="0 0 900 900" aria-hidden="true" fill="none" stroke="#7f83c4" stroke-width="1">
+        <ellipse cx="450" cy="450" rx="430" ry="190" transform="rotate(-24 450 450)" opacity=".35"/>
+        <ellipse cx="450" cy="450" rx="330" ry="140" transform="rotate(-24 450 450)" opacity=".5"/>
+        <ellipse cx="450" cy="450" rx="220" ry="92" transform="rotate(-24 450 450)" opacity=".65"/>
+        <circle cx="249" cy="540" r="4" fill="#c9ad73" stroke="none"/>
+    </svg>
+    <div class="container">
+        <h2 class="reveal">Contact</h2>
+        <div class="contact-grid reveal">
+            <div class="contact-item">
+                <h3>Email</h3>
+                <p><a href="mailto:nafissadik7@iut-dhaka.edu">nafissadik7@iut-dhaka.edu</a></p>
+                <p><a href="mailto:nafissadiknihal@gmail.com">nafissadiknihal@gmail.com</a></p>
+            </div>
+            <div class="contact-item">
+                <h3>Address</h3>
+                <p class="address">Green Road · Dhaka · Bangladesh · Asia · Earth · Solar System · Milky Way · Local Group · Laniakea Supercluster · Observable Universe</p>
+            </div>
+            <div class="contact-item">
+                <h3>Links</h3>
+                <p><a href="https://arxiv.org/search/astro-ph?searchtype=author&query=Nihal,+N+S">arXiv</a></p>
+                <p><a href="https://github.com/pensive-aristocrat">GitHub</a></p>
+                <p><a href="https://scholar.google.com/citations?user=fYpVDpgAAAAJ&hl=en">Google Scholar</a></p>
+                <p><a href="https://ui.adsabs.harvard.edu/search/q=author%3A%22Nihal%2C%20Nafis%20Sadik%22&sort=date%20desc%2C%20bibcode%20desc&p_=0">NASA ADS</a></p>
+            </div>
+        </div>
+    </div>
+</section>
+</main>
+
+<footer>
+    <div class="container">
+        <p>© 2025 Nafis Sadik Nihal</p>
+    </div>
+</footer>
+
+<script>
+/* Publications and citation counts, written by the daily Google Scholar sync.
+   If the file is missing or empty, the page keeps its built-in content. */
+(function () {
+    var FEATURED = 'DOLPHIN: An Artificially Intelligent Lens Modeler';
+    function key(t) { return t.toLowerCase().replace(/[^a-z0-9]/g, ''); }
+    function el(tag, text) { var e = document.createElement(tag); if (text) e.textContent = text; return e; }
+    function link(text, url) {
+        var a = el('a', text);
+        if (/^https?:/.test(url)) { a.href = url; a.target = '_blank'; a.rel = 'noopener'; }
+        return a;
+    }
+    function cites(p) { return link('Cited by ' + p.citations, p.cited_by_link || ''); }
+
+    if (!window.fetch) return;
+    fetch('data/publications.json', { cache: 'no-cache' })
+        .then(function (r) { return r.json(); })
+        .then(function (data) {
+            if (!data.publications.length) return;
+            var list = document.getElementById('more-publications');
+            data.publications.forEach(function (p) {
+                if (key(p.title) === key(FEATURED)) {
+                    if (p.citations) {
+                        var slot = document.getElementById('featured-cites');
+                        slot.appendChild(cites(p));
+                        slot.hidden = false;
+                    }
+                    return;
+                }
+                var row = el('article'); row.className = 'pub-row';
+                var title = el('h3'); title.appendChild(link(p.title, p.link || ''));
+                row.appendChild(title);
+                row.appendChild(el('p', p.authors));
+                row.appendChild(el('p', p.venue || p.year));
+                if (p.citations) { var c = el('p'); c.className = 'cites'; c.appendChild(cites(p)); row.appendChild(c); }
+                list.appendChild(row);
+            });
+            var m = data.metrics, line = document.getElementById('metrics');
+            if (m.citations != null) {
+                line.textContent = 'Citations: ' + m.citations +
+                    (m.h_index != null ? ' · h-index: ' + m.h_index : '') +
+                    ' · Google Scholar, updated ' + data.updated;
+                line.hidden = false;
+            }
+        })
+        .catch(function () {});
+})();
+
+(function () {
+    var nav = document.querySelector('nav');
+    function onScroll() { nav.classList.toggle('scrolled', window.scrollY > 24); }
+    addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    if ('IntersectionObserver' in window) {
+        document.documentElement.classList.add('js');
+        var reveal = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) {
+                if (e.isIntersecting) { e.target.classList.add('in'); reveal.unobserve(e.target); }
+            });
+        }, { threshold: 0.12 });
+        document.querySelectorAll('.reveal').forEach(function (el) { reveal.observe(el); });
+
+        var spy = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) {
+                var link = document.querySelector('.nav-links a[href="#' + e.target.id + '"]');
+                if (link) link.classList.toggle('active', e.isIntersecting);
+            });
+        }, { rootMargin: '-45% 0px -50% 0px' });
+        document.querySelectorAll('section[id]').forEach(function (s) { spy.observe(s); });
+    }
+
+    /* Hero: star field and strong-lens simulation (WebGL).
+       Without WebGL, the CSS gradient behind the canvas remains. */
+    var canvas = document.getElementById('sky');
+    var header = document.getElementById('top');
+    var anchor = document.getElementById('lens-anchor');
+    var gl = canvas.getContext('webgl', { antialias: false });
+    if (!gl) return;
+
+    var vs = 'attribute vec2 p; void main(){ gl_Position = vec4(p, 0.0, 1.0); }';
+    var fs = [
+        '#ifdef GL_FRAGMENT_PRECISION_HIGH',
+        'precision highp float;',
+        '#else',
+        'precision mediump float;',
+        '#endif',
+        'uniform vec2 res, center, src; uniform float radius, dpr, shift;',
+        'float hash(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }',
+        'vec3 stars(vec2 px, float cell, float density){',
+        '  vec2 id = floor(px / cell), f = fract(px / cell) - 0.5;',
+        '  float h = hash(id); if (h > density) return vec3(0.0);',
+        '  vec2 off = vec2(hash(id + 1.7), hash(id + 8.3)) - 0.5;',
+        '  float d = length(f - off * 0.7) * cell;',
+        '  float b = smoothstep(1.4, 0.0, d) * (0.25 + 0.75 * hash(id + 3.1));',
+        '  return b * mix(vec3(0.7, 0.8, 1.0), vec3(1.0, 0.9, 0.75), hash(id + 5.5));',
+        '}',
+        'float blob(vec2 p, vec2 c, float s){ vec2 d = p - c; return exp(-dot(d, d) / (s * s)); }',
+        'void main(){',
+        '  vec2 px = vec2(gl_FragCoord.x, res.y - gl_FragCoord.y);',
+        '  vec2 x = (px - center) / radius; x.y = -x.y;',
+        /* lens: SIE (axis ratio q) plus external shear, Einstein radius = 1 */
+        '  float c = cos(0.5), s = sin(0.5); mat2 R = mat2(c, -s, s, c);',
+        '  vec2 t = R * x; float q = 0.75, e = sqrt(1.0 - q * q);',
+        '  float psi = sqrt(q * q * t.x * t.x + t.y * t.y + 0.0004);',
+        '  float z = clamp(e * t.y / psi, -0.999, 0.999);',
+        '  vec2 a = sqrt(q) / e * vec2(atan(e * t.x / psi), 0.5 * log((1.0 + z) / (1.0 - z)));',
+        '  vec2 alpha = vec2(c * a.x - s * a.y, s * a.x + c * a.y);',
+        '  vec2 g = vec2(0.04, -0.03);',
+        '  vec2 beta = x - alpha - vec2(g.x * x.x + g.y * x.y, g.y * x.x - g.x * x.y);',
+        /* background sky: deflection fades with distance so distant stars stay still */
+        '  float near = exp(-dot(x, x) / 6.0);',
+        '  vec2 bent = px + vec2(-alpha.x, alpha.y) * radius * 0.55 * near + vec2(0.0, shift);',
+        '  vec3 col = vec3(0.020, 0.027, 0.060);',
+        '  vec2 uv = px / res;',
+        '  col += vec3(0.055, 0.040, 0.140) * blob(uv, vec2(0.70, 0.45), 0.42);',
+        '  col += vec3(0.050, 0.022, 0.095) * blob(uv, vec2(0.10, 0.90), 0.40);',
+        '  col += stars(bent, 38.0 * dpr, 0.30) * 0.75 + stars(bent + 91.0, 110.0 * dpr, 0.35);',
+        /* lensed source */
+        '  vec2 b = beta - src;',
+        '  float disk = exp(-3.2 * sqrt(length(b * vec2(1.0, 1.5)) / 0.2));',
+        '  float k1 = blob(b, vec2(0.12, 0.07), 0.045), k2 = blob(b, vec2(-0.13, -0.05), 0.035);',
+        '  col += vec3(0.45, 0.62, 1.0) * disk * 3.2 + vec3(0.70, 0.82, 1.0) * k1 * 0.8 + vec3(0.78, 0.62, 1.0) * k2 * 0.8;',
+        /* lens galaxy light */
+        '  float r = length(t * vec2(sqrt(q), 1.0 / sqrt(q)));',
+        '  col += vec3(1.0, 0.80, 0.52) * (exp(-r * r / 0.012) * 0.9 + exp(-r / 0.24) * 0.38);',
+        '  col = col / (1.0 + col * 0.18);',
+        '  col += (hash(px) - 0.5) / 200.0;',
+        '  gl_FragColor = vec4(col, 1.0);',
+        '}'
+    ].join('\n');
+
+    function shader(type, source) {
+        var s = gl.createShader(type);
+        gl.shaderSource(s, source);
+        gl.compileShader(s);
+        return s;
+    }
+    var program = gl.createProgram();
+    gl.attachShader(program, shader(gl.VERTEX_SHADER, vs));
+    gl.attachShader(program, shader(gl.FRAGMENT_SHADER, fs));
+    gl.linkProgram(program);
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return;
+    gl.useProgram(program);
+
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    var loc = gl.getAttribLocation(program, 'p');
+    gl.enableVertexAttribArray(loc);
+    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+
+    var u = {};
+    ['res', 'center', 'src', 'radius', 'dpr', 'shift'].forEach(function (n) { u[n] = gl.getUniformLocation(program, n); });
+
+    var still = matchMedia('(prefers-reduced-motion: reduce)');
+    var dpr = 1, source = [0.12, 0.05], target = null, lastMove = 0, visible = true, frame = 0;
+
+    function resize() {
+        dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        canvas.width = Math.round(header.clientWidth * dpr);
+        canvas.height = Math.round(header.clientHeight * dpr);
+        gl.viewport(0, 0, canvas.width, canvas.height);
+        var h = header.getBoundingClientRect(), a = anchor.getBoundingClientRect();
+        gl.uniform2f(u.res, canvas.width, canvas.height);
+        gl.uniform2f(u.center, (a.left - h.left + a.width / 2) * dpr, (a.top - h.top + a.height / 2) * dpr);
+        gl.uniform1f(u.radius, a.width * 0.3 * dpr);
+        gl.uniform1f(u.dpr, dpr);
+        request();
+    }
+
+    function draw(now) {
+        frame = 0;
+        var goal = source;
+        if (target && (still.matches || now - lastMove < 4000)) goal = target;
+        else if (!still.matches) goal = [0.2 * Math.cos(now / 5200), 0.13 * Math.sin(now / 3700)];
+        var ease = still.matches ? 1 : 0.05;
+        source = [source[0] + (goal[0] - source[0]) * ease, source[1] + (goal[1] - source[1]) * ease];
+        gl.uniform2f(u.src, source[0], source[1]);
+        gl.uniform1f(u.shift, still.matches ? 0 : window.scrollY * 0.12 * dpr);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+        if (visible && !still.matches) request();
+    }
+    function request() { if (!frame) frame = requestAnimationFrame(draw); }
+
+    function point(e) {
+        var a = anchor.getBoundingClientRect();
+        var x = (e.clientX - a.left - a.width / 2) / (a.width / 2);
+        var y = -(e.clientY - a.top - a.height / 2) / (a.height / 2);
+        target = [Math.max(-1, Math.min(1, x)) * 0.45, Math.max(-1, Math.min(1, y)) * 0.45];
+        lastMove = performance.now();
+        request();
+    }
+    header.addEventListener('pointermove', point);
+    header.addEventListener('pointerdown', point);
+
+    if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (entries) {
+            visible = entries[0].isIntersecting;
+            if (visible) request();
+        }).observe(header);
+    }
+    addEventListener('resize', resize);
+    document.getElementById('caption').hidden = false;
+    resize();
+    if (document.fonts) document.fonts.ready.then(resize);
+})();
+</script>
 </body>
 </html>
