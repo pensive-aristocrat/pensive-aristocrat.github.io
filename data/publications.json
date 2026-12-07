@@ -1,5 +1,37 @@
 {
-  "updated": null,
-  "metrics": {},
-  "publications": []
+  "updated": "2026-12-07",
+  "metrics": {
+    "citations": 18,
+    "h_index": 2,
+    "i10_index": 1
+  },
+  "publications": [
+    {
+      "title": "CORRECTION-TDCOSMO XXVI: Uniform Lens Modeling of Eight Doubly Imaged Quasars",
+      "authors": "R Brady, XY Huang, S Birrer, AJ Shajib, NS Nihal, C Lemon, M Millon, ...",
+      "venue": "The Open Journal of Astrophysics 9, 71886, 2026",
+      "year": "2026",
+      "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=fYpVDpgAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=fYpVDpgAAAAJ:IjCSPb-OGe4C",
+      "citations": 0,
+      "cited_by_link": ""
+    },
+    {
+      "title": "TDCOSMO XXVI: Uniform lens modeling of eight doubly imaged quasars",
+      "authors": "R Brady, XY Huang, S Birrer, AJ Shajib, NS Nihal, C Lemon, M Millon, ...",
+      "venue": "arXiv preprint arXiv:2604.24908, 2026",
+      "year": "2026",
+      "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=fYpVDpgAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=fYpVDpgAAAAJ:UeHWp8X0CEIC",
+      "citations": 3,
+      "cited_by_link": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=17481588840613591495"
+    },
+    {
+      "title": "dolphin: A Fully Automated Forward-modeling Pipeline Powered by Artificial Intelligence for Galaxy-scale Strong Lenses",
+      "authors": "AJ Shajib, NS Nihal, CY Tan, V Sahu, S Birrer, T Treu, J Frieman",
+      "venue": "The Astrophysical Journal 992 (1), 40, 2025",
+      "year": "2025",
+      "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=fYpVDpgAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=fYpVDpgAAAAJ:d1gkVwhDpl0C",
+      "citations": 15,
+      "cited_by_link": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=17070207288526413184"
+    }
+  ]
 }
